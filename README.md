@@ -41,6 +41,16 @@ const { resolve, matchesGlob } = require("pathe");
 
 Read more about path utils from [Node.js documentation](https://nodejs.org/api/path.html) and rest assured behavior is consistently like POSIX regardless of your input paths format and running platform (the only exception is `delimiter` constant export, it will be set to `;` on windows platform).
 
+### Matching against multiple globs
+
+Unlike Node.js’s `path.matchesGlob()`, Pathe accepts either a glob string or an array of glob strings. With an array, it returns `true` if any pattern matches the normalized path.
+
+```js
+import { matchesGlob } from "pathe";
+
+matchesGlob("src\\index.ts", ["src/*.js", "src/*.ts"]); // true
+```
+
 ### Extra utilities
 
 Pathe exports some extra utilities that do not exist in standard Node.js [path module](https://nodejs.org/api/path.html).
